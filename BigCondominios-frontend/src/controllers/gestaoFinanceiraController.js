@@ -204,7 +204,7 @@ function listarPagamentos() {
             });
         })
         .catch(err => {
-            console.error("Erro ao carregar dados:", err);
+            Logger.error("Erro ao carregar dados:", err);
             alert("Erro ao carregar dados.");
         });
 }

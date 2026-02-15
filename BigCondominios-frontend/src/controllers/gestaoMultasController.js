@@ -26,7 +26,7 @@ const basicAuth = btoa(`${username}:${password}`);
         option.textContent = m.nome;
         select.appendChild(option);
     });
-    })                 .catch(err => console.error("Erro ao carregar moradores:", err));
+    })                 .catch(err => Logger.error("Erro ao carregar moradores:", err));
 }
 
 function getLocalDateTimeString() {
@@ -70,7 +70,7 @@ function adicionarMulta(event) {
     })
 
     .catch(err => {
-        console.error("Erro ao adicionar multa:", err);
+        Logger.error("Erro ao adicionar multa:", err);
         alert("Erro ao adicionar multa.");
     });
 }
@@ -110,7 +110,7 @@ function adicionarMultaNaTabela(multa, nomeMorador) {
                 linha.remove();
             })
             .catch(err => {
-                console.error("Erro ao excluir multa:", err);
+                Logger.error("Erro ao excluir multa:", err);
                 alert("Erro ao excluir multa.");
             });
         }
@@ -137,7 +137,7 @@ function adicionarMultaNaTabela(multa, nomeMorador) {
             }
         })
         .catch(err => {
-            console.error("Erro ao atualizar status:", err);
+            Logger.error("Erro ao atualizar status:", err);
             alert("Erro ao atualizar status.");
         });
     });
@@ -171,7 +171,7 @@ function carregarMultas() {
             });
         })
         .catch(err => {
-            console.error("Erro ao carregar multas:", err);
+            Logger.error("Erro ao carregar multas:", err);
             alert("Erro ao carregar multas.");
         });
 }

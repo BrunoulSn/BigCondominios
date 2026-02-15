@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function validarMetodoSalvar(){
-  console.log(idMorador);
+
   if (idMorador > 0)
     // Se idMorador já estiver definido, chama a função de atualizar
     atualizarMorador();
@@ -71,7 +71,7 @@ const mensagensErro = {
   senha: "A senha deve conter pelo menos 1 letra maiúscula, 1 minúscula, 1 número, 1 caractere especial e mínimo de 8 caracteres.",
 };
 
-function cadastrarMorador() {
+function __helper_74_1() {
   const dados = getFormValues();
 
   // Verifica campos obrigatórios
@@ -92,6 +92,12 @@ function cadastrarMorador() {
     }
   }
 
+  return false;
+}
+
+function __helper_74_2() {
+  const dados = getFormValues();
+
   // Envia para a API
   fetch(API_URL, {
     method: "POST",
@@ -109,7 +115,7 @@ function cadastrarMorador() {
       telefone: dados.telefone,
     }),
   })
-    .then(response => {
+    .then((response) => {
       if (!response.ok) {
         throw new Error("Erro ao cadastrar morador.");
       }
@@ -119,11 +125,16 @@ function cadastrarMorador() {
       alert("Cadastro realizado com sucesso!");
       limparCampos();
     })
-    .catch(error => {
+    .catch((error) => {
       alert("Erro no cadastro: " + error.message);
     });
 
   return false;
+}
+
+function cadastrarMorador() {
+  __helper_74_1();
+  __helper_74_2();
 }
 
 //Função para atualizar morador
@@ -286,7 +297,7 @@ function carregarDados(moradorId) {
       senhaMorador = morador.senha || "";
     })
     .catch(err => {
-      console.error("Erro ao carregar dados:", err);
+      Logger.error("Erro ao carregar dados:", err);
       alert("Erro ao carregar dados do morador.");
     });
 }

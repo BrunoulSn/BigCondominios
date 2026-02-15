@@ -143,7 +143,7 @@ function listarPagamentos() {
       });
     })
     .catch(err => {
-      console.error("Erro ao carregar dados:", err);
+      Logger.error("Erro ao carregar dados:", err);
       alert("Erro ao carregar dados.");
     });
 }
@@ -184,7 +184,7 @@ function carregarReservasFuturas() {
       });
     })
     .catch(err => {
-      console.error("Erro ao carregar reservas:", err);
+      Logger.error("Erro ao carregar reservas:", err);
     });
 }
 
